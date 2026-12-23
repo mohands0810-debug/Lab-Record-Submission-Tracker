@@ -7,7 +7,7 @@ A lightweight, responsive web application to track student lab record submission
 | Member | Name / Roll No | Role & Responsibilities | Feature Branch | Owned Files | Reviews PR Of |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Member 1** | *Member 1 (Fill in)* | Repo setup, core layout (`index.html`, `css/styles.css`), data layer (`js/storage.js`), bootstrap (`js/app.js`), pre-commit hook, GitHub Actions CI, `README.md` | `feat/setup-and-core-layout` | `index.html`, `css/styles.css`, `js/storage.js`, `js/app.js`, `.githooks/`, `.github/workflows/`, `scripts/`, `tests/check.js`, `README.md` | Member 4 |
-| **Member 2** | *Member 2 (Fill in)* | Add/Edit/Delete submission form modal, validation, CRUD integration with `LabStorage` | `feat/submission-form` | `js/form.js` (+ hook script tag in `index.html`) | Member 1 |
+| **Member 2** | M Sharath (`1KS25CS063`) | Add/Edit/Delete submission form modal, validation, CRUD integration with `LabStorage` | `feat/submission-form` | `js/form.js` (+ hook script tag in `index.html`) | Member 1 |
 | **Member 3** | *Member 3 (Fill in)* | Dynamic tracker table, live search, subject & status filters, sorting, quick status toggle | `feat/tracker-table-filters` | `js/table.js` (+ hook script tag in `index.html`) | Member 2 |
 | **Member 4** | *Member 4 (Fill in)* | Subject-wise progress bars, KPI analytics polish, Export to CSV download, extra tests | `feat/dashboard-export` | `js/analytics.js` (+ hook script tag in `index.html`, `tests/check.js`) | Member 3 |
 
