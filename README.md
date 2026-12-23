@@ -6,17 +6,17 @@ A lightweight, responsive web application to track student lab record submission
 
 | Member | Name / Roll No | Role & Responsibilities | Feature Branch | Owned Files | Reviews PR Of |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Member 1** | *Member 1 (Fill in)* | Repo setup, core layout (`index.html`, `css/styles.css`), data layer (`js/storage.js`), bootstrap (`js/app.js`), pre-commit hook, GitHub Actions CI, `README.md` | `feat/setup-and-core-layout` | `index.html`, `css/styles.css`, `js/storage.js`, `js/app.js`, `.githooks/`, `.github/workflows/`, `scripts/`, `tests/check.js`, `README.md` | Member 4 |
+| **Member 1** | Mohan D S (`1KS25CS070`) | Repo setup, core layout (`index.html`, `css/styles.css`), data layer (`js/storage.js`), bootstrap (`js/app.js`), pre-commit hook, GitHub Actions CI, `README.md` | `feat/setup-and-core-layout` | `index.html`, `css/styles.css`, `js/storage.js`, `js/app.js`, `.githooks/`, `.github/workflows/`, `scripts/`, `tests/check.js`, `README.md` | Member 4 |
 | **Member 2** | M Sharath (`1KS25CS063`) | Add/Edit/Delete submission form modal, validation, CRUD integration with `LabStorage` | `feat/submission-form` | `js/form.js` (+ hook script tag in `index.html`) | Member 1 |
 | **Member 3** | Manish H R (`1KS25CS065`) | Dynamic tracker table, live search, subject & status filters, sorting, quick status toggle | `feat/tracker-table-filters` | `js/table.js` (+ hook script tag in `index.html`) | Member 2 |
-| **Member 4** | M Dithya Reddy (`1KS25CS070`) | Subject-wise progress bars, KPI analytics polish, Export to CSV download, extra tests | `feat/dashboard-export` | `js/analytics.js` (+ hook script tag in `index.html`, `tests/check.js`) | Member 3 |
+| **Member 4** | M Dithya Reddy (`1KS25CS071`) | Subject-wise progress bars, KPI analytics polish, Export to CSV download, extra tests | `feat/dashboard-export` | `js/analytics.js` (+ hook script tag in `index.html`, `tests/check.js`) | Member 3 |
 
 ## Mandatory Git & GitHub Requirements Checklist
 
-- [x] Shared GitHub repository setup *(push this repo to your shared GitHub URL)*
-- [x] Individual feature branches with meaningful commits (`feat/setup-and-core-layout` created for Member 1)
-- [ ] Pull Requests raised by each member with peer review & comments
-- [ ] Review feedback addressed and approved PRs merged into `main`
+- [x] Shared GitHub repository setup (`https://github.com/mohands0810-debug/Lab-Record-Submission-Tracker`)
+- [x] Individual feature branches with meaningful commits (all 4 members contributed on separate branches)
+- [x] Pull Requests raised by each member with peer review & comments (PR #1, #2, #3, #4)
+- [x] Review feedback addressed and approved PRs merged into `main`
 - [x] Pre-commit hook configured (`.githooks/pre-commit`) to block quality issues
 - [x] GitHub Actions CI workflow configured (`.github/workflows/ci.yml`) running on every push and PR
 - [x] `README.md` with project overview, team details, setup instructions, and execution steps
@@ -34,7 +34,10 @@ A lightweight, responsive web application to track student lab record submission
 │   └── styles.css           # Responsive styling and design tokens
 ├── js/
 │   ├── storage.js           # Shared data API (LabStorage) + seed records + validation
-│   └── app.js               # Core bootstrap, summary cards, basic table, modal shell
+│   ├── app.js               # Core bootstrap, summary cards, basic table, modal shell
+│   ├── form.js              # Add/Edit/Delete submission modal & validation (Member 2)
+│   ├── table.js             # Dynamic table, search, filters, sorting & status toggle (Member 3)
+│   └── analytics.js         # Subject progress bars & CSV export (Member 4)
 ├── scripts/
 │   ├── install-hooks.ps1    # One-command hook setup (Windows PowerShell)
 │   └── install-hooks.sh     # One-command hook setup (Git Bash / macOS / Linux)
