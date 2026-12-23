@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lab Record Submission Tracker</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">LR</div>
+        <div>
+          <h1>Lab Record Submission Tracker</h1>
+          <p class="subtitle">Track student lab submissions, status, and verification progress</p>
+        </div>
+      </div>
+      <nav class="header-actions" aria-label="Primary actions">
+        <button id="export-csv-btn" class="btn btn-secondary" type="button">
+          Export CSV
+        </button>
+        <button id="open-form-btn" class="btn btn-primary" type="button">
+          + Add Submission
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Dashboard Summary Cards (Member 4 enhances with live analytics & charts) -->
+    <section class="stats-grid" aria-label="Submission summary">
+      <article class="stat-card">
+        <span class="stat-label">Total Records</span>
+        <strong id="stat-total" class="stat-value">0</strong>
+      </article>
+      <article class="stat-card stat-verified">
+        <span class="stat-label">Verified</span>
+        <strong id="stat-verified" class="stat-value">0</strong>
+      </article>
+      <article class="stat-card stat-submitted">
+        <span class="stat-label">Submitted</span>
+        <strong id="stat-submitted" class="stat-value">0</strong>
+      </article>
+      <article class="stat-card stat-pending">
+        <span class="stat-label">Pending / Late</span>
+        <strong id="stat-pending" class="stat-value">0</strong>
+      </article>
+    </section>
+
+    <!-- Subject Progress Section (Hook for Member 4: js/analytics.js) -->
+    <section id="analytics-section" class="panel" aria-label="Subject progress">
+      <div class="panel-header">
+        <h2>Submission Progress by Subject</h2>
+        <span id="completion-rate" class="badge badge-neutral">0% Completed</span>
+      </div>
+      <div id="subject-progress" class="progress-list">
+        <p class="muted-text">Progress bars will appear here as lab records are added.</p>
+      </div>
+    </section>
+
+    <!-- Tracker Table & Controls (Hook for Member 3: js/table.js) -->
+    <section id="tracker-section" class="panel" aria-label="Lab records table">
+      <div class="panel-header">
+        <h2>Lab Records</h2>
+        <div class="controls-bar">
+          <input
+            id="search-input"
+            class="input"
+            type="search"
+            placeholder="Search student, roll no, or experiment..."
+            aria-label="Search records"
+          />
+          <select id="filter-subject" class="input" aria-label="Filter by subject">
+            <option value="ALL">All Subjects</option>
+          </select>
+          <select id="filter-status" class="input" aria-label="Filter by status">
+            <option value="ALL">All Statuses</option>
+            <option value="Verified">Verified</option>
+            <option value="Submitted">Submitted</option>
+            <option value="Pending">Pending</option>
+            <option value="Late">Late</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="records-table">
+          <thead>
+            <tr>
+              <th>Roll No</th>
+              <th>Student Name</th>
+              <th>Subject</th>
+              <th>Experiment</th>
+              <th>Submission Date</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="records-tbody">
+            <tr>
+              <td colspan="7" class="empty-state">Loading lab records...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Submission Form Modal (Hook for Member 2: js/form.js) -->
+  <div id="record-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title">Add Lab Record</h2>
+        <button id="close-modal-btn" class="icon-btn" type="button" aria-label="Close modal">&times;</button>
+      </div>
+      <form id="record-form" class="form-grid" novalidate>
+        <input type="hidden" id="record-id" />
+
+        <div class="form-field">
+          <label for="roll-no">Roll Number *</label>
+          <input id="roll-no" name="rollNo" class="input" type="text" placeholder="e.g. CS2026-001" required />
+        </div>
+
+        <div class="form-field">
+          <label for="student-name">Student Name *</label>
+          <input id="student-name" name="studentName" class="input" type="text" placeholder="e.g. Asha Nair" required />
+        </div>
+
+        <div class="form-field">
+          <label for="subject">Subject *</label>
+          <input id="subject" name="subject" class="input" type="text" placeholder="e.g. Data Structures" required />
+        </div>
+
+        <div class="form-field">
+          <label for="experiment">Experiment Title *</label>
+          <input id="experiment" name="experiment" class="input" type="text" placeholder="e.g. Exp 3 - Linked List" required />
+        </div>
+
+        <div class="form-field">
+          <label for="submission-date">Submission Date *</label>
+          <input id="submission-date" name="submissionDate" class="input" type="date" required />
+        </div>
+
+        <div class="form-field">
+          <label for="status">Status *</label>
+          <select id="status" name="status" class="input" required>
+            <option value="Pending">Pending</option>
+            <option value="Submitted">Submitted</option>
+            <option value="Verified">Verified</option>
+            <option value="Late">Late</option>
+          </select>
+        </div>
+
+        <div class="form-field form-field-full">
+          <label for="remarks">Remarks</label>
+          <textarea id="remarks" name="remarks" class="input" rows="2" placeholder="Optional faculty remarks..."></textarea>
+        </div>
+
+        <p id="form-error" class="form-error form-field-full" role="alert" hidden></p>
+
+        <div class="form-actions form-field-full">
+          <button type="button" class="btn btn-secondary" data-close-modal="true">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Record</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Lab Record Submission Tracker &middot; Git Micro Project (Team of 4)</p>
+      <p class="muted-text">Built with HTML, CSS &amp; Vanilla JavaScript (LocalStorage)</p>
+    </div>
+  </footer>
+
+  <!-- Member 1: Core storage & app bootstrap -->
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <!-- Members 2, 3, 4 can plug in js/form.js, js/table.js, and js/analytics.js here -->
+</body>
+</html>
