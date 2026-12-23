@@ -1,51 +1,10 @@
 (function (global) {
   "use strict";
 
-  const STORAGE_KEY = "lab_record_tracker_v1";
+  const STORAGE_KEY = "lab_record_tracker_v2";
   const VALID_STATUSES = ["Pending", "Submitted", "Verified", "Late"];
 
-  const SEED_RECORDS = [
-    {
-      id: "rec-101",
-      rollNo: "CS2026-001",
-      studentName: "Asha Nair",
-      subject: "Data Structures",
-      experiment: "Exp 1 - Array Operations",
-      submissionDate: "2026-12-10",
-      status: "Verified",
-      remarks: "Clean implementation and viva completed"
-    },
-    {
-      id: "rec-102",
-      rollNo: "CS2026-002",
-      studentName: "Rohan Verma",
-      subject: "Data Structures",
-      experiment: "Exp 1 - Array Operations",
-      submissionDate: "2026-12-11",
-      status: "Submitted",
-      remarks: "Awaiting faculty sign-off"
-    },
-    {
-      id: "rec-103",
-      rollNo: "CS2026-003",
-      studentName: "Meera Krishnan",
-      subject: "DBMS",
-      experiment: "Exp 2 - SQL Joins",
-      submissionDate: "2026-12-14",
-      status: "Pending",
-      remarks: "Record notebook not submitted yet"
-    },
-    {
-      id: "rec-104",
-      rollNo: "CS2026-004",
-      studentName: "Arjun Rao",
-      subject: "Operating Systems",
-      experiment: "Exp 2 - CPU Scheduling",
-      submissionDate: "2026-12-09",
-      status: "Late",
-      remarks: "Submitted 2 days after deadline"
-    }
-  ];
+  const SEED_RECORDS = [];
 
   function createId() {
     return "rec-" + Date.now() + "-" + Math.floor(Math.random() * 1000);
