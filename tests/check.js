@@ -91,10 +91,60 @@ function testStorageModule() {
   assert.strictEqual(LabStorage.getRecords().length, 0);
 }
 
+function testAnalyticsModule() {
+  const LabAnalytics = require(path.join(ROOT, "js", "analytics.js"));
+
+  const sample = [
+    {
+      rollNo: "CS2026-001",
+      studentName: "Asha Nair",
+      subject: "DBMS",
+      experiment: "Exp 1",
+      submissionDate: "2026-12-10",
+      status: "Verified",
+      remarks: 'Good, "neat"'
+    },
+    {
+      rollNo: "CS2026-002",
+      studentName: "Rohan Verma",
+      subject: "DBMS",
+      experiment: "Exp 1",
+      submissionDate: "2026-12-11",
+      status: "Pending",
+      remarks: ""
+    },
+    {
+      rollNo: "CS2026-003",
+      studentName: "Meera Krishnan",
+      subject: "Data Structures",
+      experiment: "Exp 2",
+      submissionDate: "2026-12-12",
+      status: "Submitted",
+      remarks: "Uploaded"
+    }
+  ];
+
+  const stats = LabAnalytics.getSubjectStats(sample);
+  assert.strictEqual(stats.length, 2);
+  assert.strictEqual(stats[0].subject, "Data Structures");
+  assert.strictEqual(stats[0].completionRate, 100);
+  assert.strictEqual(stats[1].subject, "DBMS");
+  assert.strictEqual(stats[1].completed, 1);
+  assert.strictEqual(stats[1].total, 2);
+  assert.strictEqual(stats[1].completionRate, 50);
+
+  const csv = LabAnalytics.buildCsv(sample);
+  const lines = csv.split("\r\n");
+  assert.strictEqual(lines.length, 4);
+  assert.ok(lines[0].startsWith("Roll No,Student Name,Subject"));
+  assert.ok(lines[1].includes('"Good, ""neat"""'), "CSV should escape commas and quotes");
+}
+
 function run() {
   checkRequiredFiles();
   checkJsSyntaxAndCleanliness();
   testStorageModule();
+  testAnalyticsModule();
   process.stdout.write("All checks and tests passed.\n");
 }
 
