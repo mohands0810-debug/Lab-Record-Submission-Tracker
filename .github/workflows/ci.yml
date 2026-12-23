@@ -1,0 +1,32 @@
+name: CI Quality Checks
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  validate:
+    name: Syntax, Quality & Unit Tests
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check for merge conflict markers
+        run: |
+          if grep -rnE '^(<<<<<<<|=======|>>>>>>>)' --exclude-dir=.git . ; then
+            echo "ERROR: Merge conflict markers detected."
+            exit 1
+          fi
+          echo "No merge conflict markers found."
+
+      - name: Run quality checks and storage tests
+        run: node tests/check.js
