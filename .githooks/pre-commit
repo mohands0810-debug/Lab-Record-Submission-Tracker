@@ -1,0 +1,57 @@
+#!/usr/bin/env sh
+# Pre-commit hook for Lab Record Submission Tracker
+# Blocks:
+#   1. Accidental .env files
+#   2. Merge conflict markers (<<<<<<<, =======, >>>>>>>)
+#   3. Leftover console.log() or debugger statements in js/ files
+#   4. JavaScript syntax errors (checked with node --check)
+
+set -e
+
+STAGED_FILES=$(git diff --cached --name-only --diff-filter=ACM)
+
+if [ -z "$STAGED_FILES" ]; then
+  exit 0
+fi
+
+echo "Running pre-commit quality checks..."
+
+# 1. Block accidental .env files
+for file in $STAGED_FILES; do
+  case "$file" in
+    .env|.env.*)
+      echo "ERROR: Committing environment file '$file' is blocked."
+      exit 1
+      ;;
+  esac
+done
+
+# 2. Check for merge conflict markers in staged files
+for file in $STAGED_FILES; do
+  if [ -f "$file" ]; then
+    if grep -nE '^(<<<<<<<|=======|>>>>>>>)' "$file" >/dev/null 2>&1; then
+      echo "ERROR: Merge conflict markers found in '$file'."
+      grep -nE '^(<<<<<<<|=======|>>>>>>>)' "$file"
+      exit 1
+    fi
+  fi
+done
+
+# 3. Check JS files for console.log / debugger and syntax errors
+for file in $STAGED_FILES; do
+  case "$file" in
+    js/*.js)
+      if grep -nE '\bconsole\.log\s*\(|\bdebugger\b' "$file" >/dev/null 2>&1; then
+        echo "ERROR: Remove debug code (console.log / debugger) from '$file' before committing."
+        grep -nE '\bconsole\.log\s*\(|\bdebugger\b' "$file"
+        exit 1
+      fi
+      if command -v node >/dev/null 2>&1; then
+        node --check "$file"
+      fi
+      ;;
+  esac
+done
+
+echo "Pre-commit checks passed."
+exit 0
