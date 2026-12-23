@@ -1,5 +1,7 @@
 # Lab Record Submission Tracker
 
+**Live Demo:** https://lab-record-submission-tracker.vercel.app/
+
 A lightweight, responsive web application to track student lab record submissions, statuses (`Pending`, `Submitted`, `Verified`, `Late`), subject-wise completion progress, and CSV exports. Built with HTML, CSS, and Vanilla JavaScript using browser `localStorage` for persistence.
 
 ## Team Details & Work Division
